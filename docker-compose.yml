@@ -1,0 +1,40 @@
+services:
+  arma3:
+    build: .
+    image: arma3server:latest
+    platform: linux/amd64
+    container_name: arma3
+    # Run as host user (UID 1000) so bind mounts have correct permissions
+    user: "1000:1000"
+    # Use host networking for best performance (UDP game traffic).
+    # Switch to ports mapping below if host mode isn't suitable.
+    network_mode: host
+    # ports:
+    #   - "2302:2302/udp"
+    #   - "2302:2302/tcp"
+    #   - "2303:2303/udp"
+    #   - "2304:2304/udp"
+    #   - "2305:2305/udp"
+    #   - "2306:2306/udp"
+    #   - "8766:8766/udp"
+    #   - "27016:27016/udp"
+    volumes:
+      # Server game files (steamcmd install, savegames, missions)
+      - ./server:/arma3/server
+      # Steam workshop cache (mods persist across rebuilds)
+      - ./steamapps:/arma3/steamapps
+      # Your configs (main.cfg, basic.cfg, server.cfg, profiles, RPT logs)
+      - ./configs:/arma3/configs
+      # Client-side mods (workshop symlinks + local mod folders)
+      - ./mods:/arma3/server/mods
+      # Server-side mods (loaded with -serverMod)
+      - ./servermods:/arma3/servermods
+
+      # Arma 3 Launcher preset file (mount it then set MODS_PRESET=/arma3/preset.html)
+      # - ./my_preset.html:/arma3/preset.html
+      - ./mods.html:/arma3/mods.html
+    env_file:
+      - .env
+    restart: unless-stopped
+    # Graceful shutdown via SIGINT
+    stop_grace_period: 30s

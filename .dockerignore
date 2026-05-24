@@ -1,0 +1,21 @@
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# IDE
+.vscode
+.idea
+
+.env
+
+# Reference
+reference_unused
+
+# OS files
+.DS_Store
+Thumbs.db
